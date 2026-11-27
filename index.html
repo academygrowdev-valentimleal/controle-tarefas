@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem esta meta tag o celular "finge" ser um desktop e o layout responsivo não funciona -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Minhas Tarefas</title>
+
+  <!-- Bootstrap 5.3.9 via CDN (CSS) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Nosso CSS vem DEPOIS do Bootstrap para poder sobrescrevê-lo -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Bootstrap JS (bundle já inclui o Popper) + nossos scripts. defer = roda após o HTML carregar -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"
+    defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+
+<body class="pagina-auth">
+  <main class="container py-5">
+    <div class="auth-card mx-auto">
+      <header class="text-center mb-4">
+        <div class="logo mx-auto mb-3" aria-hidden="true">✓</div>
+        <h1 class="h3 mb-1">Minhas Tarefas</h1>
+        <p class="text-body-secondary mb-0">Organize o seu dia em poucos cliques.</p>
+      </header>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <!-- Abas do Bootstrap: funcionam só com data-bs-toggle="tab", sem escrevermos JS -->
+          <ul class="nav nav-pills nav-fill mb-4" id="abas-auth" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="aba-login" data-bs-toggle="tab" data-bs-target="#painel-login"
+                type="button" role="tab" aria-controls="painel-login" aria-selected="true">Entrar</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="aba-cadastro" data-bs-toggle="tab" data-bs-target="#painel-cadastro"
+                type="button" role="tab" aria-controls="painel-cadastro" aria-selected="false">Criar conta</button>
+            </li>
+          </ul>
+
+          <div id="alerta-auth" class="alert d-none" role="alert"></div>
+
+          <div class="tab-content">
+            <!-- LOGIN -->
+            <section class="tab-pane fade show active" id="painel-login" role="tabpanel" aria-labelledby="aba-login"
+              tabindex="0">
+              <form id="form-login" novalidate>
+                <div class="mb-3">
+                  <label for="login-email" class="form-label">E-mail</label>
+                  <input type="email" class="form-control" id="login-email" autocomplete="email" required>
+                  <div class="invalid-feedback">Informe um e-mail válido.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="login-senha" class="form-label">Senha</label>
+                  <input type="password" class="form-control" id="login-senha" autocomplete="current-password" required>
+                  <div class="invalid-feedback">Informe sua senha.</div>
+                </div>
+                <div class="form-check mb-4">
+                  <input class="form-check-input" type="checkbox" id="login-lembrar">
+                  <label class="form-check-label" for="login-lembrar">Manter conectado neste navegador</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Entrar</button>
+              </form>
+            </section>
+
+            <!-- CADASTRO -->
+            <section class="tab-pane fade" id="painel-cadastro" role="tabpanel" aria-labelledby="aba-cadastro"
+              tabindex="0">
+              <form id="form-cadastro" novalidate>
+                <div class="mb-3">
+                  <label for="cadastro-nome" class="form-label">Nome</label>
+                  <input type="text" class="form-control" id="cadastro-nome" autocomplete="name" maxlength="40"
+                    required>
+                  <div class="invalid-feedback" id="erro-nome"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="cadastro-email" class="form-label">E-mail</label>
+                  <input type="email" class="form-control" id="cadastro-email" autocomplete="email" required>
+                  <div class="invalid-feedback" id="erro-email"></div>
+                </div>
+                <div class="row g-3 mb-4">
+                  <!-- Mobile first: col-12 no celular, metade da largura a partir de sm (576px) -->
+                  <div class="col-12 col-sm-6">
+                    <label for="cadastro-senha" class="form-label">Senha</label>
+                    <input type="password" class="form-control" id="cadastro-senha" autocomplete="new-password"
+                      required>
+                    <div class="invalid-feedback" id="erro-senha"></div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label for="cadastro-confirmacao" class="form-label">Confirmar senha</label>
+                    <input type="password" class="form-control" id="cadastro-confirmacao" autocomplete="new-password"
+                      required>
+                    <div class="invalid-feedback" id="erro-confirmacao"></div>
+                  </div>
+                  <div class="col-12 form-text mt-1">Mínimo de 6 caracteres.</div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Criar conta</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-body-secondary small mt-4 mb-0">
+        Projeto de estudo: os dados ficam salvos apenas neste navegador.
+      </p>
+    </div>
+  </main>
+</body>
+
+</html>
