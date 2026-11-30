@@ -1,0 +1,113 @@
+/* =========================================================
+   Minhas Tarefas — CSS próprio
+   O Bootstrap faz o trabalho pesado. Aqui ficam só os ajustes
+   que ele não cobre, escritos em MOBILE FIRST:
+   1) as regras "soltas" valem para o celular;
+   2) as media queries com min-width adicionam ajustes
+      conforme a tela cresce.
+   ========================================================= */
+
+/* Variáveis CSS próprias + reaproveitando as do Bootstrap (--bs-*) */
+:root {
+  --cor-marca: var(--bs-primary);
+  --raio-card: 1rem;
+}
+
+body {
+  background-color: var(--bs-tertiary-bg);
+  min-height: 100vh;
+}
+
+/* Cards um pouco mais arredondados que o padrão do Bootstrap */
+.card {
+  border-radius: var(--raio-card);
+}
+
+/* ---------- Logo (um "✓" dentro de um quadrado) ---------- */
+.logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--cor-marca);
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.logo-sm {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* ---------- Página de login/cadastro ---------- */
+.auth-card {
+  max-width: 440px; /* no celular ocupa a largura toda; em telas grandes não passa disso */
+}
+
+/* ---------- Item da lista de tarefas ---------- */
+.tarefa {
+  display: flex;
+  flex-wrap: wrap;          /* celular: as ações quebram para uma linha de baixo */
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .9rem 1rem;
+  border-left: 4px solid transparent;
+}
+.tarefa.prioridade-alta { border-left-color: var(--bs-danger); }
+.tarefa.prioridade-media { border-left-color: var(--bs-warning); }
+.tarefa.prioridade-baixa { border-left-color: var(--bs-info); }
+
+.tarefa .form-check-input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: .1rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tarefa__conteudo {
+  flex: 1;
+  min-width: 0; /* permite quebrar textos longos dentro do flex */
+}
+.tarefa__titulo {
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tarefa__acoes {
+  display: flex;
+  gap: .5rem;
+  width: 100%;              /* celular: linha inteira, botões à direita */
+  justify-content: flex-end;
+}
+
+/* Tarefa concluída: texto riscado e "apagado" */
+.tarefa.concluida .tarefa__titulo {
+  text-decoration: line-through;
+  color: var(--bs-secondary-color);
+}
+.tarefa.concluida {
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* ---------- A partir de 576px (sm): ações ao lado do texto ---------- */
+@media (min-width: 576px) {
+  .tarefa {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .tarefa__acoes {
+    width: auto;
+  }
+}
+
+/* ---------- A partir de 992px (lg): coluna da esquerda "gruda" ao rolar ---------- */
+@media (min-width: 992px) {
+  .coluna-fixa {
+    position: sticky;
+    top: 5rem; /* altura da navbar + respiro */
+  }
+}

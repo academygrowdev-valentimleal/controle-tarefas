@@ -52,16 +52,21 @@ function iniciarSessao(usuario, lembrar) {
   // TODO 3.4 — Monte um objeto sessao com id, nome e email do usuário
   // (NUNCA a senha!). Se "lembrar" for true, salve no localStorage;
   // senão, no sessionStorage. Use salvarJSON(destino, CHAVES.sessao, sessao).
+  const sessao = { id: usuario.id, nome: usuario.nome, email: usuario.email };
+  const destino = lembrar ? localStorage : sessionStorage;
+  salvarJSON(destino, CHAVES.sessao, sessao);
 }
 
 function obterSessao() {
   // TODO 3.5 — Procure a sessão primeiro no sessionStorage e, se não achar,
   // no localStorage. Dica: lerJSON(...) || lerJSON(...)
-  return null;
+  return lerJSON(sessionStorage, CHAVES.sessao, null) || lerJSON(localStorage, CHAVES.sessao, null);
 }
 
 function encerrarSessao() {
   // TODO 4.2 — Remova CHAVES.sessao dos DOIS armazenamentos (removeItem).
+  sessionStorage.removeItem(CHAVES.sessao);
+  localStorage.removeItem(CHAVES.sessao);
 }
 
 /* ---------- Tarefas (prontas) ---------- */

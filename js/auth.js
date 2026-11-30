@@ -11,6 +11,9 @@
 
 // TODO 3.6 — Se obterSessao() retornar alguém, mande direto para tarefas.html
 // (window.location.replace).
+if (obterSessao()) {
+  window.location.replace('tarefas.html');
+}
 
 /* ---------- Elementos (prontos) ---------- */
 const alerta = document.getElementById('alerta-auth');
@@ -31,7 +34,7 @@ const cadastroConfirmacao = document.getElementById('cadastro-confirmacao');
 // tipo: 'success' | 'danger' -> vira alert-success / alert-danger do Bootstrap
 function mostrarAlerta(mensagem, tipo) {
   alerta.textContent = mensagem;
-  alerta.className = `alert alert-${tipo}`;
+  alerta.className = `alert alert-${tipo}`; // success | danger
 }
 
 function esconderAlerta() {
@@ -70,6 +73,20 @@ function validarCadastro(dados, usuarios) {
   //  - e-mail: inválido (emailValido) OU já cadastrado (usuarios.some(...))
   //  - senha: menos de 6 caracteres
   //  - confirmação: diferente da senha
+  let erroEmail = '';
+  if (!emailValido(dados.email)) {
+    erroEmail = 'Informe um e-mail válido.';
+  } else if (usuarios.some((u) => u.email === dados.email)) {
+    erroEmail = 'Este e-mail já está cadastrado.';
+  }
+
+  valido = marcarCampo(cadastroEmail, erroEmail) && valido;
+
+  valido = marcarCampo(cadastroSenha,
+    dados.senha.length < 6 ? 'A senha precisa ter pelo menos 6 caracteres.' : '') && valido;
+
+  valido = marcarCampo(cadastroConfirmacao,
+    dados.confirmacao !== dados.senha ? 'As senhas não conferem.' : '') && valido;
 
   return valido;
 }
@@ -91,6 +108,16 @@ function cadastrar(evento) {
   // TODO 3.2 — Adicione o novo usuário na lista com push:
   //   { id: gerarId(), nome, email, senha, criadoEm: new Date().toISOString() }
   // e salve com salvarUsuarios(usuarios).
+  const novoUsuario = {
+    id: gerarId(),
+    nome: dados.nome,
+    email: dados.email,
+    senha: dados.senha,
+    criadoEm: new Date().toISOString(),
+  };
+
+  usuarios.push(novoUsuario);
+  salvarUsuarios(usuarios);
 
   formCadastro.reset();
 
@@ -118,6 +145,18 @@ function entrar(evento) {
   //  - Não achou? mostrarAlerta('E-mail ou senha incorretos.', 'danger') e return
   //  - Achou? iniciarSessao(usuario, loginLembrar.checked)
   //           e window.location.href = 'tarefas.html'
+  const usuario = obterUsuarios().find((u) => u.email === email && u.senha === senha);
+
+  if (!usuario) {
+    // Mensagem genérica de propósito: não revelamos se o e-mail existe
+    mostrarAlerta('E-mail ou senha incorretos.', 'danger');
+    loginSenha.value = '';
+    loginSenha.focus();
+    return;
+  }
+
+  iniciarSessao(usuario, loginLembrar.checked);
+  window.location.href = 'tarefas.html';
 }
 
 /* ---------- Eventos (prontos) ---------- */

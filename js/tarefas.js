@@ -11,6 +11,9 @@ const sessao = obterSessao();
 
 // TODO 4.1 — Se não houver sessão, mande para index.html com
 // window.location.replace (assim o botão "voltar" não traz esta página de volta).
+if (!sessao) {
+  window.location.replace('index.html');
+}
 
 /* ---------------------------------------------------------
    ESTADO DA APLICAÇÃO
@@ -70,10 +73,10 @@ const toastMensagem = document.getElementById('toast-mensagem');
 function hojeISO() {
   const hoje = new Date();
   hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
-  return hoje.toISOString().slice(0, 10);
+  return hoje.toISOString().slice(0, 10); // 2026-11-30
 }
 
-const formatarData = (dataISO) => dataISO.split('-').reverse().join('/');
+const formatarData = (dataISO) => dataISO.split('-').reverse().join('/'); // 30/11/2026
 
 function avisar(mensagem) {
   toastMensagem.textContent = mensagem;
@@ -96,7 +99,7 @@ function tituloValido(titulo) {
 
 function obterFiltroStatus() {
   const marcado = document.querySelector('input[name="filtro-status"]:checked');
-  return marcado ? marcado.value : 'todas';
+  return marcado ? marcado.value : 'todas'; // 'todas', 'pendentes' ou 'concluidas'
 }
 
 function obterTarefasVisiveis() {
@@ -104,7 +107,30 @@ function obterTarefasVisiveis() {
   //  - busca: normalizar(tarefa.titulo).includes(normalizar(filtroBusca.value))
   //  - status: 'pendentes' -> !concluida | 'concluidas' -> concluida | 'todas' -> tudo
   // Bônus: ordene com sort (pendentes primeiro, depois por prazo).
-  return tarefas;
+  const busca = normalizar(filtroBusca.value); // texto a ser buscado
+  const status = obterFiltroStatus();  // 'todas', 'pendentes' ou 'concluidas'
+
+  const filtradas = tarefas.filter((tarefa) => {
+    const casaBusca = normalizar(tarefa.titulo).includes(busca);
+
+    let casaStatus = true;
+    if (status === 'pendentes') casaStatus = !tarefa.concluida;
+    if (status === 'concluidas') casaStatus = tarefa.concluida;
+
+    return casaBusca && casaStatus;
+  });
+
+  // Pendentes primeiro; depois por prazo (sem prazo vai pro fim); depois prioridade
+  return filtradas.sort((a, b) => {
+    if (a.concluida !== b.concluida) return a.concluida ? 1 : -1;
+
+    const prazoA = a.prazo || '9999-12-31';
+    const prazoB = b.prazo || '9999-12-31';
+    if (prazoA !== prazoB) return prazoA.localeCompare(prazoB);
+
+    
+    return PESO_PRIORIDADE[a.prioridade] - PESO_PRIORIDADE[b.prioridade];
+  });
 }
 
 function criarBadge(texto, classe) {
